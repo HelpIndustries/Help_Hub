@@ -5,14 +5,7 @@ to the current user's `PATH`. Header-only libraries are cloned without
 compilation or `PATH` changes.
 
 ## Packages
-
-- `Help_Library` - https://github.com/Gag91/Help_Library
-- `HelpMake` - https://github.com/Gag91/HelpMake
-- `HelpTemp` - https://github.com/Gag91/HelpTemp
-- `Help_Bench` - https://github.com/Gag91/Help_Bench
-- `Help_Path` - https://github.com/Gag91/Help_Path
-- `Help_Serialize` - https://github.com/Gag91/Help_Serialize
-- `Help_Snip` - https://github.com/Gag91/Help_Snip
+All packages are part of the [Help_Industries](https://github.com/HelpIndustries)
 
 ## Requirements
 
