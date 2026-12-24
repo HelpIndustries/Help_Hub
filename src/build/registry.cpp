@@ -10,5 +10,8 @@ std::vector<std::unique_ptr<Build>> make_builders(const std::filesystem::path &h
     builders.push_back(make_help_path_build(hubRoot));
     builders.push_back(make_help_serialize_build(hubRoot));
     builders.push_back(make_help_snip_build(hubRoot));
+    builders.push_back(make_help_todo_build(hubRoot));
+    builders.push_back(make_help_CLI_build(hubRoot));
+    builders.push_back(make_help_test_build(hubRoot));
     return builders;
 }
