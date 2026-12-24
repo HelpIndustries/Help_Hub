@@ -21,6 +21,9 @@ Packages:
   Help_Path    
   Help_Serialize  
   Help_Snip
+  Help_Todo
+  Help_CLI
+  Help_Test
 
 Install location:
   Windows:    C:\Help_Hub

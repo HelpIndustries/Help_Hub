@@ -79,7 +79,7 @@ int ProjectBuild::registerPath() {
     return 0;
 }
 
-int ProjectBuild::compileWithHelpMake() const {
+int ProjectBuild::compileWithHelpMake(std::string config, bool test) const {
     if (headerOnly) {
         print_success(name() + " is header-only; no compilation is needed.");
         return 0;
@@ -99,10 +99,14 @@ int ProjectBuild::compileWithHelpMake() const {
         return 1;
     }
 
-    const int result = build_detail::run_command(
-        build_detail::quote_argument(tool.string()) + " -b --quiet", projectPath());
+    int result;
+    if (!test)
+        result = build_detail::run_command(build_detail::quote_argument(tool.string()) + " -b --quiet " + (config.empty() ? "" : "--config " + config), projectPath());
+    else
+        result = build_detail::run_command(build_detail::quote_argument(tool.string()) + " --test", projectPath());
+
     if (result != 0)
-        print_error("Compiling " + name() + " failed with exit code " + std::to_string(result) + ".");
+        print_error((test ? "Testing " : "Compiling ") + name() + " failed with exit code " + std::to_string(result) + ".");
 
     return result;
 }
